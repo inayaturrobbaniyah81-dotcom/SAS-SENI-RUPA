@@ -637,9 +637,9 @@ function doPost(e) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     
     // 1. Tentukan Nama Tab Sheet Berdasarkan Mata Pelajaran
-    var rawSubject = contents.mataPelajaran || contents.subject || "MATEMATIKA";
+    var rawSubject = contents.mataPelajaran || contents.subject || "SENI RUPA";
     var sheetName = String(rawSubject).trim().toUpperCase().replace(/[^A-Z0-9_]/g, "_");
-    if (!sheetName) sheetName = "MATEMATIKA";
+    if (!sheetName) sheetName = "SENI_RUPA";
     
     var sheet = ss.getSheetByName(sheetName);
     

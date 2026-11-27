@@ -139,6 +139,24 @@ export const QuestionEditorModal: React.FC<QuestionEditorModalProps> = ({
             </div>
           </div>
 
+          {/* Pratinjau Gambar Soal (Jika Ada) */}
+          {question.imageUrl && (
+            <div className="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col items-center gap-2">
+              <span className="text-[11px] font-bold text-slate-500 self-start">
+                Gambar Stimulus Soal:
+              </span>
+              <img
+                src={question.imageUrl}
+                alt={question.imageCaption || `Gambar Soal ${question.id}`}
+                referrerPolicy="no-referrer"
+                className="max-h-40 w-auto rounded-lg object-contain bg-white border border-slate-200"
+              />
+              {question.imageCaption && (
+                <span className="text-[11px] text-slate-500">{question.imageCaption}</span>
+              )}
+            </div>
+          )}
+
           {/* Teks Pertanyaan Soal */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">

@@ -199,8 +199,8 @@ export function downloadStudentResultPDF(result: ExamResult): void {
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(9);
   const note = isPass
-    ? 'Selamat atas pencapaian yang memuaskan. Tingkatkan terus semangat belajar dan ketelitian dalam menyelesaikan soal matematika.'
-    : 'Perlu bimbingan dan pengulangan materi terutama pada konsep soal kompleks dan pemecahan masalah (remedial). Tetap semangat belajar.';
+    ? 'Selamat atas pencapaian yang memuaskan. Tingkatkan terus semangat berkarya, kreativitas, dan ketelitian dalam mata pelajaran Seni Rupa.'
+    : 'Perlu bimbingan dan pengulangan materi terutama pada pemahaman unsur, prinsip seni rupa, simpul, dan makrame (remedial). Tetap semangat belajar.';
   doc.text(note, 15, y, { maxWidth: pageWidth - 30 });
   y += 16;
 
@@ -242,10 +242,53 @@ export function downloadStudentResultPDF(result: ExamResult): void {
   doc.save(`Hasil_Tes_Sumatif_${safeName}_Absen_${result.noAbsen}.pdf`);
 }
 
+async function loadImageAsDataUrl(
+  src: string
+): Promise<{ dataUrl: string; width: number; height: number } | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(null);
+          return;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        resolve({
+          dataUrl: canvas.toDataURL('image/jpeg', 0.88),
+          width: canvas.width,
+          height: canvas.height,
+        });
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 /**
  * 2. Download Naskah Soal Ujian (PDF)
  */
-export function downloadExamQuestionsPDF(questions: Question[]): void {
+export async function downloadExamQuestionsPDF(questions: Question[]): Promise<void> {
+  const imageCache = new Map<number, { dataUrl: string; width: number; height: number }>();
+  await Promise.all(
+    questions.map(async (q) => {
+      if (q.imageUrl) {
+        const loaded = await loadImageAsDataUrl(q.imageUrl);
+        if (loaded) imageCache.set(q.id, loaded);
+      }
+    })
+  );
+
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'mm',
@@ -269,7 +312,7 @@ export function downloadExamQuestionsPDF(questions: Question[]): void {
     doc.setFontSize(8);
     doc.setTextColor(120, 120, 120);
     doc.text(
-      `${CONFIG.SEKOLAH} | Naskah Soal Tes Sumatif Matematika Kelas VI`,
+      `${CONFIG.SEKOLAH} | Naskah Soal Tes Sumatif ${CONFIG.MATA_PELAJARAN} Kelas ${CONFIG.KELAS}`,
       pageWidth / 2,
       9,
       { align: 'center' }
@@ -336,6 +379,19 @@ export function downloadExamQuestionsPDF(questions: Question[]): void {
     doc.setTextColor(0, 0, 0);
     y += 5;
 
+    // Gambar Pendukung Soal (Jika Ada)
+    const imgAsset = imageCache.get(q.id);
+    if (imgAsset) {
+      const maxImgW = 68;
+      const maxImgH = 44;
+      const ratio = Math.min(maxImgW / imgAsset.width, maxImgH / imgAsset.height);
+      const drawW = imgAsset.width * ratio;
+      const drawH = imgAsset.height * ratio;
+      checkPageBreak(drawH + 10);
+      doc.addImage(imgAsset.dataUrl, 'JPEG', 16, y, drawW, drawH);
+      y += drawH + 3;
+    }
+
     // Teks Soal
     doc.setFont('helvetica', 'normal');
     const textLines = doc.splitTextToSize(q.text, pageWidth - 32);
@@ -369,7 +425,9 @@ export function downloadExamQuestionsPDF(questions: Question[]): void {
     }
   });
 
-  doc.save(`Naskah_Soal_Matematika_Kelas_VI_${CONFIG.SEKOLAH.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
+  const safeKelas = CONFIG.KELAS.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const safeMapel = CONFIG.MATA_PELAJARAN.replace(/[^a-zA-Z0-9_-]/g, '_');
+  doc.save(`Naskah_Soal_${safeMapel}_Kelas_${safeKelas}_${CONFIG.SEKOLAH.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`);
 }
 
 /**
@@ -421,7 +479,7 @@ export function exportResultsToCSV(results: ExamResult[]): void {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.setAttribute('href', url);
-  link.setAttribute('download', `Rekap_Nilai_Tes_Sumatif_Kelas_${CONFIG.KELAS}.csv`);
+  link.setAttribute('download', `Rekap_Nilai_Tes_Sumatif_Kelas_${CONFIG.KELAS.replace(/[^a-zA-Z0-9_-]/g, '_')}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -692,7 +750,9 @@ export function downloadResultsRecapPDF(results: ExamResult[]): void {
     });
   }
 
-  doc.save(`Rekap_Nilai_Tes_Sumatif_Matematika_Kelas_${CONFIG.KELAS}.pdf`);
+  const safeKelasRekap = CONFIG.KELAS.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const safeMapelRekap = CONFIG.MATA_PELAJARAN.replace(/[^a-zA-Z0-9_-]/g, '_');
+  doc.save(`Rekap_Nilai_Tes_Sumatif_${safeMapelRekap}_Kelas_${safeKelasRekap}.pdf`);
 }
 
 /**
@@ -946,7 +1006,9 @@ export function downloadKisiKisiPDF(questions: Question[]): void {
     });
   }
 
-  doc.save(`Kisi_Kisi_Soal_Matematika_Kelas_${CONFIG.KELAS}.pdf`);
+  const safeKelasKisi = CONFIG.KELAS.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const safeMapelKisi = CONFIG.MATA_PELAJARAN.replace(/[^a-zA-Z0-9_-]/g, '_');
+  doc.save(`Kisi_Kisi_Soal_${safeMapelKisi}_Kelas_${safeKelasKisi}.pdf`);
 }
 
 /**
@@ -1267,6 +1329,8 @@ export function downloadAnalisisButirPDF(results: ExamResult[], questions: Quest
     });
   }
 
-  doc.save(`Analisis_Butir_Soal_Matematika_Kelas_${CONFIG.KELAS}.pdf`);
+  const safeKelasAnalisis = CONFIG.KELAS.replace(/[^a-zA-Z0-9_-]/g, '_');
+  const safeMapelAnalisis = CONFIG.MATA_PELAJARAN.replace(/[^a-zA-Z0-9_-]/g, '_');
+  doc.save(`Analisis_Butir_Soal_${safeMapelAnalisis}_Kelas_${safeKelasAnalisis}.pdf`);
 }
 

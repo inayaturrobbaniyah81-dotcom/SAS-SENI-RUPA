@@ -371,7 +371,7 @@ export function getStudentDiagnostic(
       );
     }
     recommendations.push(
-      'Program Pengayaan: Diberikan penugasan pemecahan masalah matematika tingkat tinggi (HOTS Level L3) dan dapat dilibatkan sebagai tutor sebaya di kelas.'
+      'Program Pengayaan: Diberikan penugasan berkarya dan apresiasi seni rupa tingkat tinggi (HOTS Level L3) dan dapat dilibatkan sebagai tutor sebaya di kelas.'
     );
   } else {
     recommendations.push(
@@ -530,7 +530,7 @@ export function exportItemAnalysisMatrixToCSV(
   link.setAttribute('href', url);
   link.setAttribute(
     'download',
-    `Matriks_Analisis_Butir_Soal_Kelas_${CONFIG.KELAS}_${new Date().toISOString().slice(0, 10)}.csv`
+    `Matriks_Analisis_Butir_Soal_Kelas_${CONFIG.KELAS.replace(/[^a-zA-Z0-9_-]/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`
   );
   document.body.appendChild(link);
   link.click();

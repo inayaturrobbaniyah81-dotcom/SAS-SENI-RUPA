@@ -2,7 +2,7 @@ import { Question, QuestionBlueprint, CognitiveLevel, Difficulty } from '../type
 
 /**
  * Data Acuan Matriks Kisi-Kisi Penulisan Soal Tes Sumatif
- * Kurikulum Merdeka - Fase C (Kelas VI) Mata Pelajaran Matematika
+ * Kurikulum Merdeka - Fase C (Kelas VI) Mata Pelajaran Seni Rupa
  */
 
 export interface BlueprintDefinition {
@@ -13,275 +13,275 @@ export interface BlueprintDefinition {
   bobotSkor: number;
 }
 
-// Peta acuan default 30 butir soal Kurikulum Merdeka
+// Peta acuan default 30 butir soal Seni Rupa Kelas VI
 export const DEFAULT_BLUEPRINT_MAP: Record<number, BlueprintDefinition> = {
   1: {
-    elemen: 'Bilangan',
+    elemen: 'Unsur Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menyelesaikan masalah operasi hitung bilangan bulat negatif dan positif dalam kehidupan sehari-hari.',
+      'Peserta didik dapat memahami pengertian unsur seni rupa dan mengidentifikasi unsur dasar pembentuk karya seni rupa.',
     indikatorSoal:
-      'Disajikan narasi perubahan suhu es yang dipanaskan secara berkala, peserta didik dapat menentukan suhu akhir es setelah waktu pemanasan tertentu.',
+      'Disajikan narasi mengenai bagian dasar pembentuk karya seni rupa, peserta didik dapat menentukan unsur paling kecil yang menjadi awal terbentuknya garis (titik).',
     levelKognitif: 'L1',
     bobotSkor: 1,
   },
   2: {
-    elemen: 'Bilangan',
+    elemen: 'Unsur Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menyelesaikan masalah penalaran yang melibatkan operasi hitung campuran pecahan dan bilangan cacah.',
+      'Peserta didik dapat mengidentifikasi berbagai jenis garis beserta kesan karakter yang ditimbulkannya dalam karya seni rupa.',
     indikatorSoal:
-      'Disajikan cerita kontekstual panen beras (kuintal) yang dijual dan dibagi rata ke beberapa tetangga, peserta didik dapat menghitung berat beras yang diterima tiap orang dalam satuan kilogram.',
-    levelKognitif: 'L2',
+      'Disajikan deskripsi salah satu jenis garis (garis zig-zag), peserta didik dapat menentukan kesan ekspresi visual yang ditimbulkan garis tersebut.',
+    levelKognitif: 'L1',
     bobotSkor: 1,
   },
   3: {
-    elemen: 'Bilangan',
+    elemen: 'Unsur Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat mengaplikasikan konsep Faktor Persekutuan Terbesar (FPB) untuk menyelesaikan permasalahan pembagian barang secara merata.',
+      'Peserta didik dapat membedakan unsur bidang dua dimensi dan bentuk tiga dimensi dalam karya seni rupa.',
     indikatorSoal:
-      'Disajikan data tiga jenis perlengkapan belajar yang akan dibagikan sama banyak kepada siswa berprestasi, peserta didik dapat menentukan jumlah siswa terbanyak penerima dan jumlah pensil yang didapat masing-masing siswa.',
+      'Disajikan empat pernyataan mengenai ciri bidang dan bentuk, peserta didik dapat mengelompokkan pernyataan yang tepat mengenai unsur bentuk tiga dimensi.',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   4: {
-    elemen: 'Bilangan',
+    elemen: 'Unsur Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menerapkan konsep Kelipatan Persekutuan Terkecil (KPK) dalam menentukan jadwal atau waktu kejadian bersamaan.',
+      'Peserta didik dapat membedakan warna primer, warna sekunder, dan warna tersier berdasarkan lingkaran warna.',
     indikatorSoal:
-      'Disajikan interval waktu berbunyinya tiga lonceng pos kamling pada pukul tertentu, peserta didik dapat menentukan waktu saat ketiga lonceng berbunyi bersamaan kembali untuk kedua kalinya.',
+      'Disajikan gambar diagram lingkaran warna, peserta didik dapat mengidentifikasi istilah bagi warna hasil pencampuran warna primer dan warna sekunder (warna tersier).',
     levelKognitif: 'L1',
     bobotSkor: 1,
   },
   5: {
-    elemen: 'Aljabar',
+    elemen: 'Unsur Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat memahami konsep rasio, perbandingan, dan skala pada peta atau denah.',
+      'Peserta didik dapat mengidentifikasi dan membedakan unsur tekstur nyata dan tekstur semu pada karya seni rupa.',
     indikatorSoal:
-      'Disajikan jarak dua kota pada peta dan skala tertentu, peserta didik dapat menghitung jarak sebenarnya antara kedua kota tersebut dalam satuan kilometer.',
-    levelKognitif: 'L1',
+      'Disajikan ilustrasi kasus lukisan batang kayu yang tampak kasar secara visual namun terasa halus saat diraba, peserta didik dapat menentukan jenis tekstur tersebut.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   6: {
-    elemen: 'Aljabar',
+    elemen: 'Unsur Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menyelesaikan masalah proporsi dan perbandingan senilai yang berkaitan dengan selisih dan jumlah nilai.',
+      'Peserta didik dapat menganalisis penggunaan unsur gelap terang, ruang, dan bentuk dalam sebuah karya gambar.',
     indikatorSoal:
-      'Disajikan perbandingan umur dua orang dan selisih umur mereka, peserta didik dapat menghitung jumlah umur kedua orang tersebut seluruhnya.',
+      'Disajikan gambar arsir kendi dan bola, peserta didik dapat menganalisis fungsi utama penerapan gradasi gelap terang pada objek gambar tersebut.',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   7: {
-    elemen: 'Aljabar',
+    elemen: 'Prinsip Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis permasalahan gerak lurus beraturan (kecepatan rata-rata, jarak, dan waktu) untuk kasus berpapasan.',
+      'Peserta didik dapat memahami pengertian prinsip kesatuan (unity) dan keselarasan dalam karya seni rupa.',
     indikatorSoal:
-      'Disajikan jarak dua kota, waktu keberangkatan yang sama, dan kecepatan dua kendaraan yang berpapasan, peserta didik dapat menganalisis dan menentukan pukul berapa kedua kendaraan saling berpapasan.',
-    levelKognitif: 'L3',
+      'Disajikan definisi keterpaduan antarunsur seni rupa yang membentuk keutuhan karya, peserta didik dapat menentukan nama prinsip seni rupa yang dimaksud.',
+    levelKognitif: 'L1',
     bobotSkor: 1,
   },
   8: {
-    elemen: 'Pengukuran',
+    elemen: 'Prinsip Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menyelesaikan masalah yang melibatkan hubungan antara volume bangun ruang, debit aliran zat cair, dan waktu pengisian.',
+      'Peserta didik dapat mengidentifikasi penerapan prinsip keseimbangan (simetris, asimetris, radial) dalam sebuah karya.',
     indikatorSoal:
-      'Disajikan ukuran bak penampungan air berbentuk balok dan debit kran air pengisi, peserta didik dapat menghitung waktu yang dibutuhkan untuk mengisi bak hingga penuh.',
+      'Disajikan narasi menggambar gerbang candi dengan sisi kiri dan kanan yang identik terhadap garis tengah, peserta didik dapat menentukan jenis keseimbangan yang diterapkan.',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   9: {
-    elemen: 'Geometri',
+    elemen: 'Prinsip Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menghitung keliling lingkaran dan mengaplikasikannya dalam pemecahan masalah lingkungan sekitar.',
+      'Peserta didik dapat memahami dan mengidentifikasi penerapan prinsip proporsi dalam menggambar objek.',
     indikatorSoal:
-      'Disajikan diameter sebuah taman berbentuk lingkaran yang akan dipasangi lampu penerangan dengan jarak tertentu, peserta didik dapat menentukan jumlah lampu yang dibutuhkan.',
-    levelKognitif: 'L1',
+      'Disajikan deskripsi perbandingan ukuran antara bagian kepala, badan, dan anggota tubuh manusia saat menggambar, peserta didik dapat menentukan prinsip seni rupa yang diterapkan.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   10: {
-    elemen: 'Geometri',
+    elemen: 'Prinsip Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menghitung luas gabungan bangun datar (persegi panjang dan lingkaran).',
+      'Peserta didik dapat menganalisis kesesuaian unsur warna serta prinsip penekanan dan kontras berdasarkan karya yang diamati.',
     indikatorSoal:
-      'Disajikan gambar bangun datar gabungan antara persegi panjang dan setengah lingkaran berimpit, peserta didik dapat menghitung luas gabungan bangun tersebut.',
+      'Disajikan gambar karya ragam hias bunga kuning-jingga di tengah sulur biru-hijau, peserta didik dapat mengidentifikasi penerapan prinsip penekanan dan kontras sebagai pusat perhatian.',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   11: {
-    elemen: 'Pengukuran',
+    elemen: 'Simpul',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis dan menghitung volume bangun ruang tabung serta konversi volume ke satuan liter.',
+      'Peserta didik dapat memahami pengertian dan fungsi simpul dalam kerajinan maupun kehidupan sehari-hari.',
     indikatorSoal:
-      'Disajikan dimensi drum penampung minyak berbentuk tabung yang telah terisi sebagian (pecahan), peserta didik dapat menganalisis sisa volume minyak yang dibutuhkan hingga penuh dalam satuan liter.',
-    levelKognitif: 'L3',
+      'Disajikan definisi teknik melilitkan atau menyilangkan tali secara teratur untuk mengikat atau menyambung, peserta didik dapat menentukan istilah yang tepat (simpul).',
+    levelKognitif: 'L1',
     bobotSkor: 1,
   },
   12: {
-    elemen: 'Geometri',
+    elemen: 'Simpul',
     tujuanPembelajaran:
-      'Peserta didik dapat menghitung luas permukaan bangun ruang kubus dalam konteks pemecahan masalah sehari-hari.',
+      'Peserta didik dapat membedakan karakteristik serta fungsi simpul hidup dan simpul mati.',
     indikatorSoal:
-      'Disajikan ukuran rusuk sebuah kotak kado berbentuk kubus, peserta didik dapat menentukan luas minimal kertas kado yang dibutuhkan untuk menutup seluruh permukaannya.',
+      'Disajikan deskripsi fungsi dan sifat ikatan untuk menyambung dua utas tali yang sama besar secara kuat, peserta didik dapat menentukan jenis simpulnya (simpul mati).',
     levelKognitif: 'L1',
     bobotSkor: 1,
   },
   13: {
-    elemen: 'Analisis Data dan Peluang',
+    elemen: 'Simpul',
     tujuanPembelajaran:
-      'Peserta didik dapat menentukan nilai rata-rata (mean) dari sekumpulan data tunggal.',
+      'Peserta didik dapat mengidentifikasi jenis simpul dasar (simpul pangkal) berdasarkan gambar teknik lilitan tali.',
     indikatorSoal:
-      'Disajikan sekumpulan data perolehan nilai ulangan harian siswa, peserta didik dapat menghitung nilai rata-rata (mean) dari data tersebut.',
-    levelKognitif: 'L1',
+      'Disajikan gambar lilitan tali menyilang pada batang kayu, peserta didik dapat mengidentifikasi simpul pangkal beserta fungsinya sebagai simpul awal ikatan tiang.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   14: {
-    elemen: 'Analisis Data dan Peluang',
+    elemen: 'Simpul',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis data tunggal untuk menentukan nilai median (nilai tengah) dan modus.',
+      'Peserta didik dapat memahami teknik pembuatan dan fungsi simpul rantai dalam kerajinan sederhana.',
     indikatorSoal:
-      'Disajikan data berat badan sejumlah siswa peserta cerdas cermat yang belum berurutan, peserta didik dapat menentukan nilai median dan modus secara tepat.',
+      'Disajikan deskripsi rangkaian lup tali yang saling menyambung menyerupai mata rantai dan mudah dilepas, peserta didik dapat menentukan jenis simpul tersebut.',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   15: {
-    elemen: 'Aljabar',
+    elemen: 'Simpul',
     tujuanPembelajaran:
-      'Peserta didik dapat menyelesaikan masalah aritmatika sosial yang berkaitan dengan persentase diskon (potongan harga).',
+      'Peserta didik dapat menentukan penggunaan simpul yang tepat untuk pembuatan kerajinan sederhana.',
     indikatorSoal:
-      'Disajikan harga barang sebelum diskon dan persentase potongan harga belanja pendidikan, peserta didik dapat menghitung jumlah uang yang harus dibayar oleh pembeli.',
-    levelKognitif: 'L1',
+      'Disajikan studi kasus pemasangan tali awal pada ring besi gantungan kunci agar menghasilkan dua helai sejajar, peserta didik dapat menentukan simpul yang paling tepat (simpul jangkar).',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   16: {
-    elemen: 'Analisis Data dan Peluang',
+    elemen: 'Makrame',
     tujuanPembelajaran:
-      'Peserta didik dapat menyajikan dan menafsirkan data dalam bentuk diagram lingkaran.',
+      'Peserta didik dapat memahami pengertian dan fungsi seni kerajinan makrame.',
     indikatorSoal:
-      'Disajikan diagram lingkaran persentase pilihan kegiatan ekstrakurikuler beserta jumlah total siswa, peserta didik dapat menghitung banyak siswa yang memilih ekstrakurikuler tertentu.',
-    levelKognitif: 'L2',
+      'Disajikan pengertian kerajinan tangan merangkai dan menyimpul tali tanpa jarum atau mesin tenun, peserta didik dapat menentukan nama kerajinan tersebut (makrame).',
+    levelKognitif: 'L1',
     bobotSkor: 1,
   },
   17: {
-    elemen: 'Bilangan',
+    elemen: 'Makrame',
     tujuanPembelajaran:
-      'Peserta didik dapat menentukan akar pangkat tiga dari bilangan kubik yang berkaitan dengan volume kubus.',
+      'Peserta didik dapat mengidentifikasi alat, bahan, dan jenis tali yang sesuai untuk membuat karya makrame.',
     indikatorSoal:
-      'Disajikan volume bak penampungan air berbentuk kubus, peserta didik dapat menentukan panjang rusuk bagian dalam bak tersebut.',
-    levelKognitif: 'L2',
+      'Disajikan deskripsi kebutuhan bahan makrame yang lentur dan rapi untuk hiasan dinding, peserta didik dapat memilih jenis tali yang paling tepat (tali katun/kur).',
+    levelKognitif: 'L1',
     bobotSkor: 1,
   },
   18: {
-    elemen: 'Pengukuran',
+    elemen: 'Makrame',
     tujuanPembelajaran:
-      'Peserta didik dapat mengonversi satuan kecepatan dari km/menit ke meter per detik (m/s).',
+      'Peserta didik dapat mengidentifikasi teknik dasar pemasangan tali dan pola susunan simpul pada karya makrame.',
     indikatorSoal:
-      'Disajikan jarak tempuh dan waktu seorang pelari maraton cilik, peserta didik dapat menghitung dan mengonversi kecepatan rata-rata ke satuan meter/detik.',
+      'Disajikan gambar karya makrame hiasan dinding, peserta didik dapat mengidentifikasi simpul kepala/jangkar yang disusun berjajar di kayu penggantung.',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   19: {
-    elemen: 'Geometri',
+    elemen: 'Unsur Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat mengidentifikasi dan membedakan sifat-sifat bangun datar layang-layang melalui pilihan berganda kompleks.',
+      'Peserta didik dapat membedakan kelompok warna primer, warna sekunder, dan warna tersier.',
     indikatorSoal:
-      'Disajikan tiga deskripsi sifat geometris bangun datar layang-layang, peserta didik dapat memilih semua pernyataan yang benar (lebih dari satu jawaban benar).',
+      'Disajikan tiga pernyataan mengenai pengelompokan warna primer dan sekunder, peserta didik dapat memilih seluruh pernyataan yang bernilai benar (PGK 3 opsi).',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   20: {
-    elemen: 'Geometri',
+    elemen: 'Prinsip Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis luas, keliling, dan estimasi nilai ekonomis lahan kebun berbentuk bangun datar.',
+      'Peserta didik dapat menganalisis kesesuaian unsur garis dan prinsip keseimbangan, irama, kesatuan berdasarkan gambar karya yang diamati.',
     indikatorSoal:
-      'Disajikan ukuran kebun berbentuk persegi panjang dan harga jual per meter persegi, peserta didik dapat mengevaluasi dan memilih semua pernyataan yang bernilai benar.',
+      'Disajikan gambar ragam hias ornamen simetris serta tiga pernyataan analisis visual, peserta didik dapat memilih semua pernyataan yang benar (PGK 3 opsi).',
     levelKognitif: 'L3',
     bobotSkor: 1,
   },
   21: {
-    elemen: 'Bilangan',
+    elemen: 'Makrame',
     tujuanPembelajaran:
-      'Peserta didik dapat menerapkan operasi hitung campuran bilangan desimal dan satuan berat dalam belanja sehari-hari.',
+      'Peserta didik dapat mengidentifikasi alat, bahan, dan jenis tali yang tepat dalam perencanaan proyek kerajinan makrame.',
     indikatorSoal:
-      'Disajikan data belanja kebutuhan pokok beras dan gula pasir, peserta didik dapat memverifikasi kebenaran hitungan berat tiap jenis barang dan total berat belanjaan.',
+      'Disajikan konteks pembuatan gantungan pot makrame dan tiga pilihan perlengkapan, peserta didik dapat memilih semua alat dan bahan yang tepat (PGK 3 opsi).',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   22: {
-    elemen: 'Aljabar',
+    elemen: 'Unsur Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis konsep aritmatika sosial mengenai bruto, neto, tara, modal, harga jual, dan keuntungan.',
+      'Peserta didik dapat menganalisis penggunaan unsur garis, bentuk 3D, warna, dan gelap terang dalam sebuah karya gambar.',
     indikatorSoal:
-      'Disajikan narasi pembelian buah dalam keranjang berkategori bruto dan tara, peserta didik dapat menentukan nilai kebenaran (Benar/Salah) pada 3 pernyataan terkait neto, modal, dan laba.',
-    levelKognitif: 'L3',
+      'Disajikan gambar kendi dan bola berarsir pensil, peserta didik dapat menentukan nilai kebenaran (Benar/Salah) pada 3 pernyataan terkait arah cahaya, volume, dan warna.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   23: {
-    elemen: 'Analisis Data dan Peluang',
+    elemen: 'Prinsip Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis tabel distribusi frekuensi data tunggal dan menghubungkannya dengan kriteria ketercapaian (KKTP).',
+      'Peserta didik dapat memahami prinsip keseimbangan asimetris, irama, dan keselarasan dalam penyusunan karya seni rupa.',
     indikatorSoal:
-      'Disajikan data frekuensi nilai ulangan dan batas KKTP sekolah, peserta didik dapat menentukan nilai kebenaran (Benar/Salah) pada 3 pernyataan terkait modus, jumlah siswa tuntas, dan persentase remedial.',
-    levelKognitif: 'L2',
+      'Disajikan 3 pernyataan konseptual tentang keseimbangan asimetris, irama, dan keselarasan, peserta didik dapat menentukan kebenaran (Benar/Salah) masing-masing pernyataan.',
+    levelKognitif: 'L1',
     bobotSkor: 1,
   },
   24: {
-    elemen: 'Pengukuran',
+    elemen: 'Prinsip Seni Rupa',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis volume balok dan kapasitas penampungan air dalam satuan liter.',
+      'Peserta didik dapat menganalisis kesesuaian unsur dan prinsip penekanan, kontras, proporsi, serta kesatuan dalam karya desain poster.',
     indikatorSoal:
-      'Disajikan dimensi bak penampungan air balok dan kondisi keterisian 3/4 kapasitas, peserta didik dapat menentukan kebenaran (Benar/Salah) untuk volume penuh, volume isi, dan volume air yang perlu ditambahkan.',
-    levelKognitif: 'L2',
+      'Disajikan ilustrasi kasus perancangan poster kebersihan sekolah, peserta didik dapat mengevaluasi kebenaran (Benar/Salah) 3 pernyataan terkait kontras, proporsi, dan kesatuan.',
+    levelKognitif: 'L3',
     bobotSkor: 1,
   },
   25: {
-    elemen: 'Geometri',
+    elemen: 'Simpul',
     tujuanPembelajaran:
-      'Peserta didik dapat menerapkan rumus keliling dan luas lingkaran pada objek kontekstual meja hias bundar.',
+      'Peserta didik dapat membedakan sifat dan teknik pembuatan simpul hidup, simpul mati, serta simpul rantai.',
     indikatorSoal:
-      'Disajikan diameter meja bundar, peserta didik dapat mengevaluasi kebenaran (Benar/Salah) untuk panjang jari-jari, panjang renda hias keliling, dan luas permukaan kaca penutup.',
-    levelKognitif: 'L2',
+      'Disajikan 3 pernyataan mengenai karakteristik simpul hidup, simpul mati, dan simpul rantai, peserta didik dapat menentukan nilai kebenaran (Benar/Salah) masing-masing pernyataan.',
+    levelKognitif: 'L1',
     bobotSkor: 1,
   },
   26: {
-    elemen: 'Aljabar',
+    elemen: 'Simpul',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis skala denah untuk menentukan ukuran panjang, lebar, dan luas sebenarnya.',
+      'Peserta didik dapat memahami langkah pembuatan serta penerapan simpul pangkal dan simpul jangkar dalam kerajinan.',
     indikatorSoal:
-      'Disajikan denah lapangan upacara sekolah dengan skala 1 : 400, peserta didik dapat menilai kebenaran (Benar/Salah) dari pernyataan panjang sebenarnya, lebar sebenarnya, dan luas sebenarnya.',
+      'Disajikan 3 pernyataan tentang teknik lilitan dan penggunaan simpul pangkal serta simpul jangkar, peserta didik dapat menentukan kebenaran (Benar/Salah) pernyataan tersebut.',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   27: {
-    elemen: 'Pengukuran',
+    elemen: 'Makrame',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis permasalahan jarak, waktu tempuh total, waktu istirahat, dan kecepatan gerak murni bus pariwisata.',
+      'Peserta didik dapat mengidentifikasi tahapan pembuatan karya makrame secara runtut mulai dari persiapan hingga penyelesaian.',
     indikatorSoal:
-      'Disajikan jadwal keberangkatan bus karya wisata, waktu tiba, jarak tempuh, dan durasi istirahat, peserta didik dapat memverifikasi nilai kebenaran (Benar/Salah) pada total waktu, waktu gerak murni, dan kecepatan rata-rata saat melaju.',
-    levelKognitif: 'L3',
+      'Disajikan 3 pernyataan tentang urutan langkah persiapan tali, pemasangan simpul dasar, dan finishing rumbai makrame, peserta didik dapat menentukan kebenaran (Benar/Salah) tiap pernyataan.',
+    levelKognitif: 'L2',
     bobotSkor: 1,
   },
   28: {
-    elemen: 'Bilangan',
+    elemen: 'Makrame',
     tujuanPembelajaran:
-      'Peserta didik dapat menyelesaikan operasi persentase dan pecahan terhadap kuantitas barang persediaan awal.',
+      'Peserta didik dapat memahami teknik dasar dan pola susunan simpul dalam pembuatan makrame (simpul pipih, spiral, pola ketupat).',
     indikatorSoal:
-      'Disajikan persediaan awal buku tulis di koperasi dan data penjualan hari Senin (persen) dan Selasa (pecahan), peserta didik dapat menentukan kebenaran (Benar/Salah) dari 3 pernyataan penjualan dan sisa stok.',
-    levelKognitif: 'L1',
+      'Disajikan 3 pernyataan mengenai jumlah tali dan cara penyimpulan simpul pipih, pola spiral, serta pola belah ketupat, peserta didik dapat menentukan nilai kebenaran (Benar/Salah).',
+    levelKognitif: 'L3',
     bobotSkor: 1,
   },
   29: {
-    elemen: 'Bilangan',
+    elemen: 'Makrame',
     tujuanPembelajaran:
-      'Peserta didik dapat mengaplikasikan FPB dalam menentukan paket hadiah dan rincian isi barang per regu penerima.',
+      'Peserta didik dapat menganalisis nilai estetika serta fungsi hias dan fungsi pakai dari karya kerajinan makrame.',
     indikatorSoal:
-      'Disajikan jumlah tiga perlengkapan hadiah lomba kebersihan kelas, peserta didik dapat mengevaluasi kebenaran (Benar/Salah) nilai FPB, banyak regu terbanyak penerima, dan komposisi isi barang per regu.',
+      'Disajikan gambar karya makrame hiasan dinding, peserta didik dapat menilai kebenaran (Benar/Salah) 3 pernyataan tentang fungsi estetika, pola simpul, dan ragam fungsi makrame.',
     levelKognitif: 'L2',
     bobotSkor: 1,
   },
   30: {
-    elemen: 'Geometri',
+    elemen: 'Makrame',
     tujuanPembelajaran:
-      'Peserta didik dapat menganalisis koordinat Kartesius 4 titik untuk mengidentifikasi bentuk bangun datar, keliling, dan luas.',
+      'Peserta didik dapat menganalisis keterkaitan penerapan unsur dan prinsip seni rupa dalam karya kerajinan makrame.',
     indikatorSoal:
-      'Disajikan 4 titik koordinat bidang Kartesius yang saling dihubungkan, peserta didik dapat menganalisis dan menentukan kebenaran (Benar/Salah) dari jenis bangun datar yang terbentuk, keliling, dan luasnya.',
+      'Disajikan 3 pernyataan mengenai tekstur nyata tali, irama pengulangan simpul, dan bentuk pada karya makrame monokrom, peserta didik dapat menentukan kebenaran (Benar/Salah).',
     levelKognitif: 'L3',
     bobotSkor: 1,
   },
@@ -362,13 +362,13 @@ export function getQuestionBlueprint(q: Question, index: number): QuestionBluepr
     q.tujuanPembelajaran ||
     (def
       ? def.tujuanPembelajaran
-      : `Peserta didik mampu menerapkan konsep materi ${q.topic} dalam menyelesaikan permasalahan matematika.`);
+      : `Peserta didik mampu memahami dan menerapkan konsep ${q.topic} dalam mata pelajaran Seni Rupa.`);
 
   const indikatorSoal =
     q.indikatorSoal ||
     (def
       ? def.indikatorSoal
-      : `Disajikan stimulus masalah tentang ${q.topic}, peserta didik dapat menentukan jawaban yang tepat.`);
+      : `Disajikan stimulus mengenai ${q.topic}, peserta didik dapat menentukan jawaban yang tepat.`);
 
   const bobotSkor = q.bobot || (def ? def.bobotSkor : 1);
 
@@ -390,22 +390,16 @@ export function getQuestionBlueprint(q: Question, index: number): QuestionBluepr
 
 function inferElemenFromTopic(topic: string): string {
   const t = topic.toLowerCase();
-  if (t.includes('bilangan') || t.includes('pecahan') || t.includes('fpb') || t.includes('kpk') || t.includes('pangkat')) {
-    return 'Bilangan';
+  if (t.includes('makrame')) {
+    return 'Makrame';
   }
-  if (t.includes('lingkaran') || t.includes('bangun datar') || t.includes('kubus') || t.includes('geometri') || t.includes('layang')) {
-    return 'Geometri';
+  if (t.includes('simpul')) {
+    return 'Simpul';
   }
-  if (t.includes('debit') || t.includes('volume') || t.includes('kecepatan') || t.includes('jarak')) {
-    return 'Pengukuran';
+  if (t.includes('prinsip') || t.includes('keseimbangan') || t.includes('irama') || t.includes('proporsi') || t.includes('kontras') || t.includes('kesatuan')) {
+    return 'Prinsip Seni Rupa';
   }
-  if (t.includes('skala') || t.includes('perbandingan') || t.includes('diskon') || t.includes('bruto') || t.includes('aritmatika')) {
-    return 'Aljabar';
-  }
-  if (t.includes('statistika') || t.includes('diagram') || t.includes('mean') || t.includes('modus') || t.includes('median')) {
-    return 'Analisis Data dan Peluang';
-  }
-  return 'Bilangan';
+  return 'Unsur Seni Rupa';
 }
 
 function inferLevelFromDifficulty(diff: Difficulty): CognitiveLevel {

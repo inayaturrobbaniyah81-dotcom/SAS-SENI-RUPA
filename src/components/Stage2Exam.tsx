@@ -715,6 +715,23 @@ export const Stage2Exam: React.FC<Stage2ExamProps> = ({
                 {currentQ.type === 'pgk_kategori' && 'Tentukan pilihan Benar atau Salah untuk setiap pernyataan di bawah ini.'}
               </div>
 
+              {/* Gambar Pendukung Soal (Jika Ada) */}
+              {currentQ.imageUrl && (
+                <figure className="mb-5 rounded-2xl border border-slate-200 bg-slate-50/80 p-3 sm:p-4 flex flex-col items-center">
+                  <img
+                    src={currentQ.imageUrl}
+                    alt={currentQ.imageCaption || `Ilustrasi Soal No. ${currentIndex + 1}`}
+                    referrerPolicy="no-referrer"
+                    className="max-h-64 sm:max-h-72 w-auto max-w-full rounded-xl object-contain bg-white shadow-2xs border border-slate-100"
+                  />
+                  {currentQ.imageCaption && (
+                    <figcaption className="mt-2 text-[11px] font-semibold text-slate-500 text-center">
+                      {currentQ.imageCaption}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
+
               {/* Teks Soal */}
               <div className="text-sm sm:text-base text-slate-900 leading-relaxed font-medium whitespace-pre-line mb-6">
                 {currentQ.text}
