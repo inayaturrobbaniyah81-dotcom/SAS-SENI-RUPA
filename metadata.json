@@ -1,0 +1,8 @@
+{
+  "name": "SAS SENI RUPA",
+  "description": "SAS SENI RUPA",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
